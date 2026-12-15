@@ -11,6 +11,44 @@ const save = loadSave();
 const $ = (id) => document.getElementById(id);
 
 // ------------------------------------------------------------------ menu
+
+// Coded SVG portrait per character: skin/hair from their appearance data,
+// armor + trim colors, glowing emblem, and their weapon silhouette.
+function portraitURI(c) {
+  const hex = (n) => "#" + n.toString(16).padStart(6, "0");
+  const { armor, trim } = c.colors, { skin, hair, longHair, horns } = c.appearance;
+  const weapon = {
+    greatsword: `<path d="M168 150 L196 40 L204 40 L190 150Z" fill="${hex(trim)}"/>`,
+    katana: `<path d="M170 150 Q205 90 210 35 L218 38 Q210 105 188 155Z" fill="${hex(trim)}"/>`,
+    scythe: `<rect x="188" y="45" width="7" height="120" fill="#4a3220"/><path d="M192 48 Q240 55 248 95 Q215 70 192 68Z" fill="${hex(trim)}"/>`,
+    staff: `<rect x="192" y="55" width="7" height="115" fill="#33241a"/><circle cx="196" cy="45" r="17" fill="${hex(trim)}"/>`,
+    bow: `<path d="M185 35 Q235 100 185 168" stroke="#5a3a20" stroke-width="8" fill="none"/><line x1="185" y1="35" x2="185" y2="168" stroke="#ddd" stroke-width="2"/>`,
+    axe: `<rect x="190" y="45" width="8" height="125" fill="#4a3220"/><path d="M196 45 Q245 60 240 105 Q215 85 196 88Z" fill="#b8bcc4"/>`,
+    hammer: `<rect x="190" y="60" width="8" height="110" fill="#4a3220"/><rect x="162" y="30" width="64" height="36" rx="6" fill="${hex(trim)}"/>`,
+    spear: `<rect x="192" y="55" width="6" height="120" fill="#4a3220"/><path d="M195 15 L208 58 L182 58Z" fill="${hex(trim)}"/>`,
+    claws: `<path d="M175 165 L185 105 M195 168 L200 102 M215 165 L215 105" stroke="${hex(trim)}" stroke-width="7" stroke-linecap="round"/>`,
+    daggers: `<path d="M180 165 L198 95 L208 98 L196 168Z" fill="${hex(trim)}"/>`,
+  }[c.weaponType] || `<path d="M172 155 L198 45 L206 45 L192 155Z" fill="${hex(trim)}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190">
+    <defs><radialGradient id="g" cx=".5" cy=".35" r=".85">
+      <stop offset="0" stop-color="${hex(trim)}" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#0a0405"/></radialGradient></defs>
+    <rect width="260" height="190" fill="url(#g)"/>
+    ${horns ? `<path d="M82 62 Q55 25 62 5 Q88 32 102 45Z" fill="#141017"/><path d="M148 62 Q175 25 168 5 Q142 32 128 45Z" fill="#141017"/>` : ""}
+    ${longHair ? `<rect x="82" y="55" width="66" height="95" rx="24" fill="${hex(hair)}"/>` : ""}
+    <path d="M35 190 Q45 128 115 122 Q185 128 195 190Z" fill="${hex(armor)}"/>
+    <circle cx="48" cy="140" r="24" fill="${hex(armor)}"/><circle cx="182" cy="140" r="24" fill="${hex(armor)}"/>
+    <rect x="102" y="98" width="26" height="34" fill="${hex(skin)}"/>
+    <ellipse cx="115" cy="72" rx="36" ry="42" fill="${hex(skin)}"/>
+    <path d="M79 68 Q82 28 115 28 Q148 28 151 68 Q132 46 115 48 Q96 46 79 68Z" fill="${hex(hair)}"/>
+    <circle cx="101" cy="74" r="4" fill="${c.isBoss ? "#ff3300" : "#14100c"}"/>
+    <circle cx="129" cy="74" r="4" fill="${c.isBoss ? "#ff3300" : "#14100c"}"/>
+    <path d="M104 96 Q115 101 126 96" stroke="#6b3a2e" stroke-width="3" fill="none"/>
+    <path d="M115 138 l13 16 -13 16 -13 -16Z" fill="${hex(trim)}"/>
+    ${weapon}</svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
 function renderMenu() {
   const nextBoss = BOSSES[Math.min(save.bossProgress, BOSSES.length - 1)];
   $("wallet").textContent = `🔥 ${save.shards.toLocaleString()} Ember Shards · Wins: ${save.wins}`;

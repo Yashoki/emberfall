@@ -74,3 +74,5 @@ button { cursor: pointer; border: none; font-weight: 800; letter-spacing: .04em;
 #end-screen button { width: min(420px,90vw); padding: 16px; border-radius: 12px; font-size: 17px;
   background: linear-gradient(180deg,#c93a00,#7c1800); color: #fff3e4; }
 #btn-menu { background: #2c1c16 !important; }
+
+.portrait { width: 100%; border-radius: 10px; border: 1px solid #6b2c12; display: block; margin-bottom: 8px; }
