@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-<title>EMBERFALL — Mortal Kombat-style horror fighter</title>
+<title>EMBERFALL — Slay the Wardens</title>
 <link rel="icon" href="assets/logo.jpg" />
 <link rel="stylesheet" href="styles.css" />
 <script type="importmap">
@@ -13,24 +13,29 @@
 <body>
 <canvas id="game"></canvas>
 
-<!-- FIGHT HUD (Mortal Kombat style) -->
+<!-- SCREEN 06: FIGHT HUD -->
 <div id="hud" class="hidden">
-  <div id="top-bars">
-    <div class="fighter-bar left">
-      <div class="fighter-name" id="p1-name">ASHEN KNIGHT</div>
-      <div class="hp-bg"><div id="p1-hp" class="hp-fill"></div><div id="p1-chip" class="hp-chip"></div></div>
-      <div class="pips" id="p1-pips"></div>
-    </div>
-    <div id="timer">60</div>
-    <div class="fighter-bar right">
-      <div class="fighter-name" id="p2-name">THE EMBER WARDEN</div>
-      <div class="hp-bg"><div id="p2-hp" class="hp-fill"></div><div id="p2-chip" class="hp-chip"></div></div>
-      <div class="pips" id="p2-pips"></div>
-    </div>
+  <div id="hud-p1">
+    <div class="fighter-name" id="p1-name">ASHEN KNIGHT</div>
+    <div class="hp-bg"><div id="p1-chip" class="hp-chip"></div><div id="p1-hp" class="hp-fill"></div></div>
+    <div id="mana-bg"><div id="meter"></div></div>
+    <div id="hud-sub"><span id="hud-health">HEALTH 100%</span> · <span id="hud-mana">MANA 0%</span></div>
+    <div class="pips" id="p1-pips"></div>
   </div>
+  <div id="hud-boss">
+    <div class="fighter-name" id="p2-name">THE EMBER WARDEN</div>
+    <div class="hp-bg boss"><div id="p2-chip" class="hp-chip"></div><div id="p2-hp" class="hp-fill"></div></div>
+    <div class="pips" id="p2-pips"></div>
+    <div id="hazard-banner">ENVIRONMENTAL HAZARD DETECTED</div>
+  </div>
+  <div id="timer">60</div>
   <div id="combo" class="hidden"><span id="combo-count">2</span> HITS</div>
+  <div id="dmg-layer"></div>
   <div id="message"></div>
-  <div id="meter-wrap"><div id="meter-label">SPECIAL</div><div id="meter-bg"><div id="meter"></div></div></div>
+  <div id="hud-chips">
+    <span>[J] Attack</span><span>[S] Block</span><span>[W] Jump</span><span>[K] Heavy</span>
+  </div>
+  <button id="btn-execute">EXECUTE</button>
   <div id="touch-left">
     <button data-hold="left">◀</button>
     <button data-hold="right">▶</button>
@@ -45,44 +50,136 @@
   <div id="controls-hint">A/D move · W jump · S block · J light · K heavy · L special</div>
 </div>
 
-<!-- MENU / CHARACTER SELECT / SHOP -->
 <div id="menu">
-  <section id="hero">
-    <div id="hero-left">
-      <img id="emblem" src="assets/emblem.jpg" alt="Emberfall emblem" />
-      <h1 id="game-title">EMBERFALL</h1>
-      <p id="game-sub">SLAY THE WARDENS</p>
-      <nav id="main-nav">
-        <button class="nav-btn primary" data-go="fighters">FIGHT</button>
-        <button class="nav-btn" data-go="fighters">RANKED</button>
-        <button class="nav-btn" data-go="ladder">WARDEN HUNT</button>
-        <button class="nav-btn" data-go="fighters">FIGHTERS</button>
-        <button class="nav-btn" data-go="shop">SHOP</button>
-        <button class="nav-btn" data-go="settings">SETTINGS</button>
-      </nav>
-      <div id="hero-stats"><span id="hero-wallet"></span><span>45 FIGHTERS</span><span>12 WARDENS</span></div>
+  <!-- SCREEN 01: MAIN MENU -->
+  <section class="screen" id="screen-hero">
+    <div id="hero">
+      <div id="hero-left">
+        <img id="emblem" src="assets/emblem.jpg" alt="Emberfall emblem" />
+        <h1 id="game-title">EMBERFALL</h1>
+        <p id="game-sub">SLAY THE WARDENS</p>
+        <nav id="main-nav">
+          <button class="nav-btn primary" data-screen="modes">FIGHT</button>
+          <button class="nav-btn" data-screen="ranked">RANKED</button>
+          <button class="nav-btn" data-screen="warden">WARDEN HUNT</button>
+          <button class="nav-btn" data-screen="select">FIGHTERS</button>
+          <button class="nav-btn" data-screen="shop">SHOP</button>
+          <button class="nav-btn" data-screen="settings">SETTINGS</button>
+        </nav>
+        <div id="hero-stats"><span id="hero-wallet"></span><span>45 FIGHTERS</span><span>12 WARDENS</span></div>
+      </div>
+      <div id="hero-right"></div>
     </div>
-    <div id="hero-right"></div>
   </section>
-  <div id="menu-panel">
-    <p class="tagline">45 characters. 12 bosses. Best of 3 rounds. Earn shards, unlock legends — including the bosses you beat.</p>
-    <div id="wallet"></div>
-    <button id="music-btn">🎸 MAIN MENU THEME: ON</button>
-    <div id="ladder"></div><div id="boss-ladder"></div>
-    <h2 id="fighters">Choose your fighter — 33 fighters + 12 bosses</h2>
-    <div id="character-grid"></div>
-    <button id="btn-fight">⚔ FIGHT</button>
-    <h2 id="shop">Ember Shard Shop</h2><h2 id="settings">Settings</h2><p class="tagline">Music toggle is above. Controls: touch buttons on phone · A/D move, W jump, S block, J light, K heavy, L special on PC.</p>
+
+  <!-- SCREEN 02: GAME MODES -->
+  <section class="screen hidden" id="screen-modes">
+    <h2 class="screen-title">CHOOSE YOUR BATTLE</h2>
+    <div id="mode-grid"></div>
+    <button class="back-btn" data-screen="hero">BACK</button>
+  </section>
+
+  <!-- SCREEN 03: CHARACTER SELECT -->
+  <section class="screen hidden" id="screen-select">
+    <h2 class="screen-title">SELECT YOUR FIGHTER</h2>
+    <div id="select-layout">
+      <div class="select-side" id="select-p1"></div>
+      <div id="select-center">
+        <div id="character-grid"></div>
+        <div id="select-actions"></div>
+        <button id="btn-lockin">LOCK IN</button>
+      </div>
+      <div class="select-side right" id="select-p2"></div>
+    </div>
+    <button class="back-btn" data-screen="modes">BACK</button>
+  </section>
+
+  <!-- SCREEN 04: MAP SELECT -->
+  <section class="screen hidden" id="screen-map">
+    <div id="map-bg"></div>
+    <div id="map-head">
+      <h2 class="screen-title left">CHOOSE THE ARENA</h2>
+      <div id="map-info"></div>
+    </div>
+    <div id="map-row"></div>
+    <button class="back-btn map-back" data-screen="select">BACK</button>
+  </section>
+
+  <!-- SCREEN 07: WARDEN HUNT -->
+  <section class="screen hidden" id="screen-warden">
+    <h2 class="screen-title left">WARDEN HUNT</h2>
+    <div id="warden-layout">
+      <div id="warden-featured"></div>
+      <div id="warden-list"></div>
+    </div>
+    <button class="back-btn" data-screen="hero">BACK</button>
+  </section>
+
+  <!-- SCREEN 09: SHOP -->
+  <section class="screen hidden" id="screen-shop">
+    <div id="shop-head">
+      <h2 class="screen-title left">THE FORGE SHOP</h2>
+      <div id="wallet"></div>
+    </div>
+    <div id="shop-tabs">
+      <button data-tab="skins" class="active">SKINS</button>
+      <button data-tab="weapons">WEAPONS</button>
+      <button data-tab="arenas">ARENAS</button>
+      <button data-tab="shards">EMBER SHARDS</button>
+    </div>
     <div id="shop-grid"></div>
-    <p class="fineprint">Dev build: purchases are mocked — no real money moves yet. See docs/MONETIZATION.md.</p>
-  </div>
+    <p class="fineprint">Dev build: purchases are mocked — no real money moves yet.</p>
+    <button class="back-btn" data-screen="hero">BACK</button>
+  </section>
+
+  <!-- SCREEN 10: RANKED LEADERBOARD -->
+  <section class="screen hidden" id="screen-ranked">
+    <div id="ranked-layout">
+      <div id="ranked-left">
+        <h2 class="screen-title left">RANKED</h2>
+        <div id="rank-card"></div>
+        <p id="rank-path">Iron → Bronze → Silver → Gold → Obsidian → Warden Slayer</p>
+        <button id="btn-find-match">FIND MATCH</button>
+        <button class="back-btn" data-screen="hero">BACK</button>
+      </div>
+      <div id="ranked-table"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen hidden" id="screen-settings">
+    <h2 class="screen-title">SETTINGS</h2>
+    <div id="settings-box">
+      <button id="music-btn">🎸 MAIN MENU THEME: ON</button>
+      <p class="tagline">Controls — Phone: touch buttons. PC: A/D move · W jump · S block · J light · K heavy · L special.</p>
+      <p class="tagline" id="settings-record"></p>
+    </div>
+    <button class="back-btn" data-screen="hero">BACK</button>
+  </section>
+</div>
+
+<!-- SCREEN 05: VERSUS -->
+<div id="versus-screen" class="hidden">
+  <div class="vs-side" id="vs-p1"></div>
+  <div id="vs-center"><div id="vs-text">VS</div><div id="vs-arena"></div></div>
+  <div class="vs-side" id="vs-p2"></div>
+</div>
+
+<!-- SCREEN 08: BOSS REWARD -->
+<div id="reward-screen" class="hidden">
+  <h1 id="reward-title">BOSS DEFEATED – VICTORY</h1>
+  <p id="reward-sub">FINAL PHASE</p>
+  <img id="reward-portrait" alt="" />
+  <h2 id="reward-name"></h2>
+  <div id="reward-box"></div>
+  <div id="reward-actions"></div>
 </div>
 
 <div id="end-screen" class="hidden">
   <h1 id="end-title"></h1>
   <p id="end-text"></p>
   <button id="btn-again">REMATCH</button>
-  <button id="btn-menu">CHARACTER SELECT</button>
+  <button id="btn-menu">MAIN MENU</button>
 </div>
 
 <script type="module" src="src/main.js"></script>

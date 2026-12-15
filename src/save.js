@@ -11,6 +11,11 @@ const DEFAULT_SAVE = {
   purchases: [], // { productId, at } — receipts land here when IAP goes live
   defeatedBosses: [], // boss ids beaten at least once (unlocks coin purchase)
   bossProgress: 0, // index into BOSSES: your next boss on the ladder
+  rankPoints: 0, // ranked ladder points (Iron -> Warden Slayer)
+  skins: [], // forge shop skin ids owned
+  equippedSkin: null,
+  arenas: ["broken_court", "molten_hall"], // unlocked arena ids
+  selectedArena: "molten_hall",
 };
 
 export function loadSave() {
