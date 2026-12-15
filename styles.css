@@ -84,3 +84,29 @@ button { cursor: pointer; border: none; font-weight: 800; letter-spacing: .04em;
   color: #e9c8ff; border: 1px solid #8a3fd6; box-shadow: 0 0 18px rgba(150,60,255,.35); }
 #wallet { font-size: 18px; text-shadow: 0 2px 8px #000; }
 .card h3 { font-family: Georgia, serif; letter-spacing: .04em; color: #ffe9d6; }
+
+/* Hero main menu (matches Keontre's screen design) */
+#hero { display: flex; min-height: 100svh; }
+#hero-left { flex: 0 0 min(560px, 100%); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 28px 34px; text-align: center;
+  background: linear-gradient(180deg, rgba(4,2,3,.88), rgba(4,2,3,.96)); }
+#hero-right { flex: 1; background: url("assets/menu-bg.jpg") center / cover no-repeat; min-height: 240px; }
+#emblem { width: min(210px, 44vw); border-radius: 50%; box-shadow: 0 0 44px rgba(255,90,0,.5); }
+#game-title { font-family: Georgia, "Times New Roman", serif; font-weight: 900;
+  font-size: clamp(44px, 8vw, 76px); letter-spacing: .1em; color: #e8b23a; margin-top: 14px;
+  text-shadow: 0 3px 18px rgba(0,0,0,.9), 0 0 30px rgba(255,140,0,.35); }
+#game-sub { letter-spacing: .55em; color: #ff7a6b; font-weight: 800; font-size: clamp(12px,2.4vw,17px);
+  margin: 6px 0 30px; text-indent: .55em; }
+#main-nav { width: min(430px, 100%); display: flex; flex-direction: column; }
+.nav-btn { background: transparent; color: #f3e6d4; font-family: Georgia, serif; font-size: 21px;
+  letter-spacing: .34em; text-indent: .34em; padding: 16px 10px; border-bottom: 1px solid rgba(190,60,40,.55); }
+.nav-btn:hover, .nav-btn:active { background: rgba(140,20,20,.35); color: #fff; }
+.nav-btn.primary { background: linear-gradient(180deg,#a5121c,#7c0d14); border: 1px solid #d64545; color: #ffe9e2; }
+#hero-stats { margin-top: 34px; width: min(430px,100%); display: flex; justify-content: space-between;
+  color: #d8c3a5; font-size: 14px; letter-spacing: .08em; }
+#hero-wallet { color: #e8b23a; font-weight: 800; }
+@media (max-width: 760px) {
+  #hero { flex-direction: column; }
+  #hero-right { order: -1; flex: 0 0 30svh; }
+  #hero-left { flex: 1; }
+}

@@ -677,3 +677,11 @@ document.getElementById("music-btn")?.addEventListener("click", (e) => {
   if (musicOn) { musicStarted = true; menuMusic.play().catch(() => {}); }
   else menuMusic.pause();
 });
+
+document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
+  document.getElementById(b.dataset.go)?.scrollIntoView({ behavior: "smooth" });
+}));
+setInterval(() => {
+  const hw = document.getElementById("hero-wallet"), w = document.getElementById("wallet");
+  if (hw && w) hw.textContent = w.textContent;
+}, 600);

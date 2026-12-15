@@ -47,16 +47,32 @@
 
 <!-- MENU / CHARACTER SELECT / SHOP -->
 <div id="menu">
-  <img id="menu-art" src="assets/logo.jpg" alt="Emberfall logo" />
+  <section id="hero">
+    <div id="hero-left">
+      <img id="emblem" src="assets/emblem.jpg" alt="Emberfall emblem" />
+      <h1 id="game-title">EMBERFALL</h1>
+      <p id="game-sub">SLAY THE WARDENS</p>
+      <nav id="main-nav">
+        <button class="nav-btn primary" data-go="fighters">FIGHT</button>
+        <button class="nav-btn" data-go="fighters">RANKED</button>
+        <button class="nav-btn" data-go="ladder">WARDEN HUNT</button>
+        <button class="nav-btn" data-go="fighters">FIGHTERS</button>
+        <button class="nav-btn" data-go="shop">SHOP</button>
+        <button class="nav-btn" data-go="settings">SETTINGS</button>
+      </nav>
+      <div id="hero-stats"><span id="hero-wallet"></span><span>45 FIGHTERS</span><span>12 WARDENS</span></div>
+    </div>
+    <div id="hero-right"></div>
+  </section>
   <div id="menu-panel">
     <p class="tagline">45 characters. 12 bosses. Best of 3 rounds. Earn shards, unlock legends — including the bosses you beat.</p>
     <div id="wallet"></div>
     <button id="music-btn">🎸 MAIN MENU THEME: ON</button>
-    <div id="boss-ladder"></div>
-    <h2>Choose your fighter — 33 fighters + 12 bosses</h2>
+    <div id="ladder"></div><div id="boss-ladder"></div>
+    <h2 id="fighters">Choose your fighter — 33 fighters + 12 bosses</h2>
     <div id="character-grid"></div>
     <button id="btn-fight">⚔ FIGHT</button>
-    <h2>Ember Shard Shop</h2>
+    <h2 id="shop">Ember Shard Shop</h2><h2 id="settings">Settings</h2><p class="tagline">Music toggle is above. Controls: touch buttons on phone · A/D move, W jump, S block, J light, K heavy, L special on PC.</p>
     <div id="shop-grid"></div>
     <p class="fineprint">Dev build: purchases are mocked — no real money moves yet. See docs/MONETIZATION.md.</p>
   </div>
