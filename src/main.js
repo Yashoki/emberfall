@@ -5,7 +5,6 @@
 import * as THREE from "three";
 import { CHARACTERS, BOSSES, getCharacter } from "./characters.js";
 import { loadSave, storeSave } from "./save.js";
-import { playTheme, setMusicEnabled, musicEnabled } from "./music.js";
 import { SHARD_PACKS, buyCharacterWithShards, buyCharacterIAP, buyShardPack } from "./shop.js";
 
 const save = loadSave();
@@ -75,13 +74,13 @@ function renderMenu() {
     const btn = document.createElement("button");
     if (selected) { btn.textContent = "SELECTED"; btn.disabled = true; }
     else if (owned) btn.textContent = "SELECT",
-      btn.onclick = () => { save.selectedCharacter = c.id; storeSave(save); renderMenu(); showTheme(c); };
+      btn.onclick = () => { save.selectedCharacter = c.id; storeSave(save); renderMenu(); };
     else {
       const coinLocked = c.isBoss && !save.defeatedBosses.includes(c.id);
       btn.textContent = coinLocked ? "🔒 BEAT BOSS FIRST" : `UNLOCK — ${c.priceShards.toLocaleString()} 🔥`;
       btn.disabled = coinLocked || save.shards < c.priceShards;
       btn.onclick = () => {
-        if (buyCharacterWithShards(save, c).ok) { save.selectedCharacter = c.id; storeSave(save); showTheme(c); }
+        if (buyCharacterWithShards(save, c).ok) { save.selectedCharacter = c.id; storeSave(save); }
         renderMenu();
       };
       const iap = document.createElement("button");
@@ -352,7 +351,6 @@ function startMatch() {
   $("menu").classList.add("hidden");
   $("end-screen").classList.add("hidden");
   $("hud").classList.remove("hidden");
-  showTheme(character.id === "jblack" ? character : bossChar);
   startRound();
 }
 
@@ -648,20 +646,3 @@ p2 = buildFighter(BOSSES[Math.min(save.bossProgress, BOSSES.length - 1)]); p2.po
 F1 = makeFighter(p1, 600, 28, 9);
 F2 = makeFighter(p2, 950, 30, 5.6, true);
 tick();
-
-// ---- music: menu theme on first tap (browser autoplay rules), toggle button
-function showTheme(character) {
-  const theme = playTheme(character);
-  const el = document.getElementById("now-playing");
-  if (el && theme) el.textContent = `♪ ${theme.name} (${theme.genre}, ${theme.bpm} BPM)`;
-}
-let musicStarted = false;
-document.addEventListener("pointerdown", () => {
-  if (!musicStarted && musicEnabled()) { musicStarted = true; showTheme(null); }
-}, { once: false });
-document.getElementById("music-btn")?.addEventListener("click", (e) => {
-  const on = setMusicEnabled(!musicEnabled());
-  e.target.textContent = on ? "🎸 MUSIC: ON" : "🔇 MUSIC: OFF";
-  if (on) { musicStarted = true; showTheme(null); }
-  else document.getElementById("now-playing").textContent = "";
-});
