@@ -5,6 +5,10 @@
 import * as THREE from "three";
 import { CHARACTERS, BOSSES, getCharacter } from "./characters.js";
 import { loadSave, storeSave } from "./save.js";
+// ---- main menu theme: "Iron Threshold" (Keontre's track), loops in menu
+const menuMusic = new Audio("assets/music/main-menu.mp3");
+menuMusic.loop = true; menuMusic.volume = 0.85;
+let musicOn = true, musicStarted = false;
 import { SHARD_PACKS, buyCharacterWithShards, buyCharacterIAP, buyShardPack } from "./shop.js";
 
 const save = loadSave();
@@ -50,6 +54,7 @@ function portraitURI(c) {
 }
 
 function renderMenu() {
+  if (musicOn && musicStarted && menuMusic.paused) menuMusic.play().catch(() => {});
   const nextBoss = BOSSES[Math.min(save.bossProgress, BOSSES.length - 1)];
   $("wallet").textContent = `🔥 ${save.shards.toLocaleString()} Ember Shards · Wins: ${save.wins}`;
   $("boss-ladder").innerHTML = save.bossProgress >= BOSSES.length
@@ -351,6 +356,7 @@ function startMatch() {
   $("menu").classList.add("hidden");
   $("end-screen").classList.add("hidden");
   $("hud").classList.remove("hidden");
+  menuMusic.pause();
   startRound();
 }
 
@@ -646,3 +652,15 @@ p2 = buildFighter(BOSSES[Math.min(save.bossProgress, BOSSES.length - 1)]); p2.po
 F1 = makeFighter(p1, 600, 28, 9);
 F2 = makeFighter(p2, 950, 30, 5.6, true);
 tick();
+
+document.addEventListener("pointerdown", () => {
+  if (musicOn && !musicStarted && !$("menu").classList.contains("hidden")) {
+    musicStarted = true; menuMusic.play().catch(() => {});
+  }
+});
+document.getElementById("music-btn")?.addEventListener("click", (e) => {
+  musicOn = !musicOn;
+  e.target.textContent = musicOn ? "🎸 MAIN MENU THEME: ON" : "🔇 MAIN MENU THEME: OFF";
+  if (musicOn) { musicStarted = true; menuMusic.play().catch(() => {}); }
+  else menuMusic.pause();
+});
