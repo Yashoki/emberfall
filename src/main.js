@@ -221,6 +221,14 @@ function buildWeapon(type, trim) {
         new THREE.MeshStandardMaterial({ color: 0x5a3a20, roughness: 0.8 }));
       arc.rotation.z = -Math.PI / 2; arc.position.y = 1.1; g.add(arc);
       const arrow = blade(0.06, 1.7, 0.06, trim, 1.6); arrow.position.y = 1.1; break; }
+    case "kyoketsu": {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.07, 8, 20),
+        new THREE.MeshStandardMaterial({ color: 0xb8bcc4, roughness: 0.4 }));
+      ring.position.y = 0.15; g.add(ring);
+      const chain = blade(0.07, 1.5, 0.07, 0x888888); chain.position.y = 1.05; chain.rotation.z = 0.25;
+      const hook = blade(0.34, 0.95, 0.1, trim, 1.8); hook.position.set(0.28, 1.95, 0); hook.rotation.z = -0.4;
+      const spike = blade(0.12, 0.6, 0.1, trim, 1.8); spike.position.set(0.55, 2.2, 0); spike.rotation.z = -1.1;
+      break; }
     case "daggers": case "claws": {
       for (const s of [-0.18, 0, 0.18]) {
         const c = blade(0.07, 0.95, 0.16, trim, 1.4); c.position.set(s, 0.55, 0); c.rotation.z = s * 1.4;

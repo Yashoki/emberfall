@@ -34,7 +34,7 @@
 | 28 | **Magnus Runehand** — The Living Rune | Rare | Rune Gauntlets | — | **Runic Overcharge**: Runes detonate on impact |
 | 29 | **Freya the Valkyrie** — Chooser of the Slain | Legendary | Valkyrie Spear | Wing Shield | **Chooser of the Slain**: Wings of light carry her strikes |
 | 30 | **Ronan Ashwalker** — The Afterimage | Epic | Ash Twin Blades | — | **Ashen Afterimage**: Leaves burning copies of himself |
-| 31 | **JBlack** — The Purple Storm | Legendary | Voltaic Katana | Arc Gauntlet | **Purple Tempest**: Purple lightning storm with teleport dashes |
+| 31 | **JBlack** — The Purple Storm | Legendary | Kyoketsu-Shoge | Voltaic Katana + Arc Gauntlet (3 weapons — only JBlack) | **Purple Lightning + Regeneration (2x)**: Purple lightning strikes, and he regenerates twice per fight |
 | 32 | **Nova Reign** — The Solar Sovereign | Legendary | Radiant Spear | Solar Wings | **Supernova Wings**: Solar wings unleash a blinding nova |
 | 33 | **Sable Quinn** — The Crimson Shadow | Epic | Twin Crimson Daggers | Shadow Smoke | **Shadow Waltz**: Vanishes in smoke between strikes |
 

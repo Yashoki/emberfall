@@ -35,7 +35,7 @@ const RAW = [
   ["magnus_runehand", "Magnus Runehand", "The Living Rune", "Rare", "gauntlets", "Rune Gauntlets", null, "Runic Overcharge", "Runes detonate on impact", 2891796, 16755251, false],
   ["freya_valkyrie", "Freya the Valkyrie", "Chooser of the Slain", "Legendary", "spear", "Valkyrie Spear", "Wing Shield", "Chooser of the Slain", "Wings of light carry her strikes", 2894906, 16771496, false],
   ["ronan_ashwalker", "Ronan Ashwalker", "The Afterimage", "Epic", "twinblades", "Ash Twin Blades", null, "Ashen Afterimage", "Leaves burning copies of himself", 2499102, 16746564, false],
-  ["jblack", "JBlack", "The Purple Storm", "Legendary", "katana", "Voltaic Katana", "Arc Gauntlet", "Purple Tempest", "Purple lightning storm with teleport dashes", 0x14101e, 0xaa33ff, false],
+  ["jblack", "JBlack", "The Purple Storm", "Legendary", "kyoketsu", "Kyoketsu-Shoge", "Voltaic Katana + Arc Gauntlet", "Purple Lightning + Regeneration (2x)", "Purple lightning strikes, and he regenerates twice per fight", 0x14101e, 0xaa33ff, false],
   ["nova_reign", "Nova Reign", "The Solar Sovereign", "Legendary", "spear", "Radiant Spear", "Solar Wings", "Supernova Wings", "Solar wings unleash a blinding nova", 0x2c2414, 0xffcc33, false],
   ["sable_quinn", "Sable Quinn", "The Crimson Shadow", "Epic", "daggers", "Twin Crimson Daggers", "Shadow Smoke", "Shadow Waltz", "Vanishes in smoke between strikes", 0x1c1014, 0xff2244, false],
   ["ember_warden", "The Ember Warden", "Guardian of the First Gate", "Boss I", "maul", "Molten Maul", null, "Lava Slam", "Ground cracks open with lava", 2169894, 16729088, true],
