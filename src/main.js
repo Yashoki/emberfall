@@ -63,7 +63,8 @@ function renderMenu() {
     const card = document.createElement("div");
     card.className = "card" + (selected ? " selected" : "");
     card.innerHTML = `
-      <div class="swatch" style="background:linear-gradient(135deg,${hex(c.colors.armor)},${hex(c.colors.trim)})"></div>
+      <img class="portrait" src="assets/portraits/${c.id}.jpg" alt="${c.name}" loading="lazy"
+           onerror="this.onerror=null;this.src='${portraitURI(c)}'">
       <div class="rarity">${c.rarity}</div><h3>${c.name}</h3>
       <div class="title">${c.title}</div>
       <div class="stats">HP ${c.stats.health} · DMG ${c.stats.damage} · Speed ${c.stats.speed}</div>

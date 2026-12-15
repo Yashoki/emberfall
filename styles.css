@@ -75,4 +75,4 @@ button { cursor: pointer; border: none; font-weight: 800; letter-spacing: .04em;
   background: linear-gradient(180deg,#c93a00,#7c1800); color: #fff3e4; }
 #btn-menu { background: #2c1c16 !important; }
 
-.portrait { width: 100%; border-radius: 10px; border: 1px solid #6b2c12; display: block; margin-bottom: 8px; }
+.portrait { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #6b2c12; display: block; margin-bottom: 8px; background: #140a0c; }

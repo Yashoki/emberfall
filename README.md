@@ -19,7 +19,7 @@ npx serve .        # or: python3 -m http.server
 ## What's in v0.3
 - 3D lava arena (Three.js): pillars, torches, fog, boss gate
 - Boss AI: chase, telegraphed slam, fireballs, enrage phase at 50% HP
-- **42 characters** (`src/characters.js`, full list in `docs/ROSTER.md`): 30 fighters
+- **45 characters** (`src/characters.js`, full list in `docs/ROSTER.md`): 33 fighters
   + 12 bosses, each with primary weapon, secondary (where applicable), superpower,
   stats, rarity, prices, and store product IDs
 - **Boss ladder:** 12 bosses in order, each harder (HP/damage/speed/AI scale).

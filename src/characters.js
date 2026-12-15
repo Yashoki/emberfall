@@ -1,4 +1,4 @@
-// Emberfall roster: 30 fighters + 12 bosses = 42 characters.
+// Emberfall roster: 33 fighters + 12 bosses = 45 characters.
 // Data-driven: select screen, shop, save, boss ladder, and the 3D model
 // builder all read this table. Bosses unlock by beating them (then buying
 // with Ember Shards) or instantly via in-app purchase productId.
@@ -35,6 +35,9 @@ const RAW = [
   ["magnus_runehand", "Magnus Runehand", "The Living Rune", "Rare", "gauntlets", "Rune Gauntlets", null, "Runic Overcharge", "Runes detonate on impact", 2891796, 16755251, false],
   ["freya_valkyrie", "Freya the Valkyrie", "Chooser of the Slain", "Legendary", "spear", "Valkyrie Spear", "Wing Shield", "Chooser of the Slain", "Wings of light carry her strikes", 2894906, 16771496, false],
   ["ronan_ashwalker", "Ronan Ashwalker", "The Afterimage", "Epic", "twinblades", "Ash Twin Blades", null, "Ashen Afterimage", "Leaves burning copies of himself", 2499102, 16746564, false],
+  ["jblack", "JBlack", "The Purple Storm", "Legendary", "katana", "Voltaic Katana", "Arc Gauntlet", "Purple Tempest", "Purple lightning storm with teleport dashes", 0x14101e, 0xaa33ff, false],
+  ["nova_reign", "Nova Reign", "The Solar Sovereign", "Legendary", "spear", "Radiant Spear", "Solar Wings", "Supernova Wings", "Solar wings unleash a blinding nova", 0x2c2414, 0xffcc33, false],
+  ["sable_quinn", "Sable Quinn", "The Crimson Shadow", "Epic", "daggers", "Twin Crimson Daggers", "Shadow Smoke", "Shadow Waltz", "Vanishes in smoke between strikes", 0x1c1014, 0xff2244, false],
   ["ember_warden", "The Ember Warden", "Guardian of the First Gate", "Boss I", "maul", "Molten Maul", null, "Lava Slam", "Ground cracks open with lava", 2169894, 16729088, true],
   ["sister_cinder", "Sister Cinder", "The Burning Confessor", "Boss II", "whip", "Cinder Rosary Whip", "Prayer Dagger", "Burning Confession", "Forces enemies to kneel and burn", 2887702, 16737826, true],
   ["ghor_hollow", "Ghor the Hollow", "The Soul Hunger", "Boss III", "club", "Hollow Greatclub", "Ribcage Shield", "Soul Hunger", "Devours stamina and health", 1844256, 8978346, true],
@@ -55,7 +58,7 @@ const HAIR = [0x17120e, 0x3a2412, 0x6b4423, 0xb8b0a4, 0x8c1d00, 0x22222e, 0xd8c4
 export const CHARACTERS = RAW.map((r, i) => {
   const [id, name, title, rarity, weaponType, primaryWeapon, secondaryWeapon,
     superpower, superpowerDesc, armor, trim, isBoss] = r;
-  const bossIndex = isBoss ? i - 30 : -1; // 0..11, difficulty order
+  const bossIndex = isBoss ? RAW.slice(0, i).filter((r) => r[11]).length : -1;
   const tier = rarity === "Legendary" ? 4 : rarity === "Epic" ? 3 : rarity === "Rare" ? 2 : 1;
   return {
     id, name, title, rarity, weaponType, primaryWeapon, secondaryWeapon,
