@@ -37,7 +37,7 @@ export function themeFor(character) {
     name: `${character.name} — ${character.superpower}`,
     genre,
     bpm: character.id === "jblack" ? 188 : Math.round(118 + r() * 62),
-    root: 36 + (h % 9), // MIDI root note
+    root: 34 + (h % 8), // drop-tuned MIDI root
     mode: [0, 3, 5, 6, 7, 10], // minor / phrygian flavor
     seed: h,
   };
@@ -95,8 +95,8 @@ function noiseHit(t, dur, freqHz, gainVal) {
 
 function playStep(theme, riff, s, t) {
   const sixteenth = 60 / theme.bpm / 4;
-  const bar = Math.floor(s / 16) % 4;
-  const roots = [0, 0, 3, 5]; // i - i - III - IV progression (semitone offsets)
+  const bar = Math.floor(s / 16) % 8;
+  const roots = [0, 0, 0, 3, 0, 0, 5, 3]; // verse/chorus progression
   const root = theme.root + roots[bar];
   const idx = riff[s % 16];
   // palm-muted chug riff + power chord stabs
@@ -127,8 +127,10 @@ export function playTheme(character) {
   stopMusic();
   const theme = themeFor(character);
   const r = rng(theme.seed);
-  const riff = Array.from({ length: 16 }, (_, i) =>
-    i % 4 === 0 ? 0 : (r() < 0.22 ? -1 : Math.floor(r() * 8)));
+  // nu-metal syncopated bounce riff, varied per character
+  const base = [0,-1,-1,0,-1,0,-1,-1,0,-1,-1,3,-1,0,5,-1];
+  const riff = base.map((v, i) => i % 4 === 0 ? 0
+    : (r() < 0.18 ? -1 : (v < 0 && r() < 0.35 ? Math.floor(r() * 6) : v)));
   current = theme; step = 0;
   const sixteenth = 60 / theme.bpm / 4;
   let nextTime = ctx.currentTime + 0.06;
