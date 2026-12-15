@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>EMBERFALL — Mortal Kombat-style horror fighter</title>
+<link rel="icon" href="assets/logo.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- FIGHT HUD (Mortal Kombat style) -->
+<div id="hud" class="hidden">
+  <div id="top-bars">
+    <div class="fighter-bar left">
+      <div class="fighter-name" id="p1-name">ASHEN KNIGHT</div>
+      <div class="hp-bg"><div id="p1-hp" class="hp-fill"></div><div id="p1-chip" class="hp-chip"></div></div>
+      <div class="pips" id="p1-pips"></div>
+    </div>
+    <div id="timer">60</div>
+    <div class="fighter-bar right">
+      <div class="fighter-name" id="p2-name">THE EMBER WARDEN</div>
+      <div class="hp-bg"><div id="p2-hp" class="hp-fill"></div><div id="p2-chip" class="hp-chip"></div></div>
+      <div class="pips" id="p2-pips"></div>
+    </div>
+  </div>
+  <div id="combo" class="hidden"><span id="combo-count">2</span> HITS</div>
+  <div id="message"></div>
+  <div id="meter-wrap"><div id="meter-label">SPECIAL</div><div id="meter-bg"><div id="meter"></div></div></div>
+  <div id="touch-left">
+    <button data-hold="left">◀</button>
+    <button data-hold="right">▶</button>
+    <button id="btn-jump">⬆</button>
+  </div>
+  <div id="touch-right">
+    <button id="btn-block">BLOCK</button>
+    <button id="btn-light">LIGHT</button>
+    <button id="btn-heavy">HEAVY</button>
+    <button id="btn-special">SPECIAL</button>
+  </div>
+  <div id="controls-hint">A/D move · W jump · S block · J light · K heavy · L special</div>
+</div>
+
+<!-- MENU / CHARACTER SELECT / SHOP -->
+<div id="menu">
+  <img id="menu-art" src="assets/logo.svg" alt="Emberfall logo" />
+  <div id="menu-panel">
+    <p class="tagline">42 characters. 12 bosses. Best of 3 rounds. Earn shards, unlock legends — including the bosses you beat.</p>
+    <div id="wallet"></div>
+    <div id="boss-ladder"></div>
+    <h2>Choose your fighter — 30 fighters + 12 bosses</h2>
+    <div id="character-grid"></div>
+    <button id="btn-fight">⚔ FIGHT</button>
+    <h2>Ember Shard Shop</h2>
+    <div id="shop-grid"></div>
+    <p class="fineprint">Dev build: purchases are mocked — no real money moves yet. See docs/MONETIZATION.md.</p>
+  </div>
+</div>
+
+<div id="end-screen" class="hidden">
+  <h1 id="end-title"></h1>
+  <p id="end-text"></p>
+  <button id="btn-again">REMATCH</button>
+  <button id="btn-menu">CHARACTER SELECT</button>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Emberfall logo">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7c1200"/>
+      <stop offset=".45" stop-color="#e63c00"/>
+      <stop offset=".78" stop-color="#ff8a00"/>
+      <stop offset="1" stop-color="#ffd23c"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset=".38" stop-color="#e8b06a"/>
+      <stop offset=".55" stop-color="#8a4a16"/>
+      <stop offset=".72" stop-color="#f4cf8e"/>
+      <stop offset="1" stop-color="#5c2c08"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#ff6a00" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="#0a0405"/>
+  <ellipse cx="600" cy="300" rx="470" ry="290" fill="url(#glow)"/>
+
+  <!-- cracked arena ring -->
+  <circle cx="600" cy="292" r="218" fill="none" stroke="url(#flame)" stroke-width="14"/>
+  <circle cx="600" cy="292" r="192" fill="none" stroke="#3a1408" stroke-width="4"/>
+  <path d="M402 210 l44 26 -30 18 52 30 M798 210 l-44 26 30 18 -52 30 M600 74 l-14 48 28 12 -20 40" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+
+  <!-- demon horns -->
+  <path d="M470 205 C390 150 360 78 372 22 C430 92 492 118 548 128 C512 152 492 178 470 205Z" fill="#171017" stroke="url(#flame)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M730 205 C810 150 840 78 828 22 C770 92 708 118 652 128 C688 152 708 178 730 205Z" fill="#171017" stroke="url(#flame)" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- skull / warden face -->
+  <path d="M600 118 C516 118 462 178 462 258 C462 318 492 352 516 378 L516 438 L552 438 L552 398 L576 398 L576 438 L624 438 L624 398 L648 398 L648 438 L684 438 L684 378 C708 352 738 318 738 258 C738 178 684 118 600 118Z"
+        fill="#1d141c" stroke="url(#steel)" stroke-width="8" stroke-linejoin="round"/>
+  <!-- burning eyes -->
+  <path d="M500 272 L566 252 L552 292 L512 300Z" fill="url(#flame)" filter="url(#soft)" opacity=".8"/>
+  <path d="M700 272 L634 252 L648 292 L688 300Z" fill="url(#flame)" filter="url(#soft)" opacity=".8"/>
+  <path d="M504 274 L560 258 L550 288 L516 294Z" fill="#ffd23c"/>
+  <path d="M696 274 L640 258 L650 288 L684 294Z" fill="#ffd23c"/>
+  <!-- nose + teeth -->
+  <path d="M600 300 L578 348 L622 348Z" fill="#0a0405"/>
+  <path d="M540 392 h120 M560 392 v34 M600 392 v40 M640 392 v34" stroke="#0a0405" stroke-width="9" stroke-linecap="round"/>
+  <!-- forehead rune -->
+  <path d="M600 150 l22 34 -22 34 -22 -34Z M600 150 v68" fill="none" stroke="#ff5a00" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- flaming sword through the skull -->
+  <path d="M600 18 L626 96 L612 470 L600 516 L588 470 L574 96Z" fill="url(#flame)" opacity=".95"/>
+  <path d="M600 42 L612 110 L604 452 L600 486 L596 452 L588 110Z" fill="#ffe9a8"/>
+  <rect x="522" y="452" width="156" height="22" rx="10" fill="url(#steel)"/>
+  <rect x="588" y="474" width="24" height="58" rx="10" fill="#2a1608"/>
+  <circle cx="600" cy="548" r="17" fill="url(#flame)" stroke="url(#steel)" stroke-width="5"/>
+
+  <!-- wordmark -->
+  <text x="600" y="672" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="900"
+        letter-spacing="14" fill="url(#steel)" stroke="#2a0d00" stroke-width="3">EMBERFALL</text>
+  <text x="600" y="722" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700"
+        letter-spacing="16" fill="#ff8a3c">SLAY THE WARDENS</text>
+</svg>
