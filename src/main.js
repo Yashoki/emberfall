@@ -6,7 +6,12 @@ import * as THREE from "three";
 import { CHARACTERS, BOSSES, getCharacter } from "./characters.js";
 import { loadSave, storeSave } from "./save.js";
 // ---- main menu theme: "Iron Threshold" (Keontre's track), loops in menu
-const menuMusic = new Audio("assets/music/main-menu.mp3");
+const menuMusic = new Audio();
+(async () => { // theme is split into parts for hosting; reassemble in browser
+  const chunks = await Promise.all(Array.from({ length: 20 }, (_, i) =>
+    fetch(`assets/music/main-menu.part${String(i).padStart(2, "0")}`).then((r) => r.arrayBuffer())));
+  menuMusic.src = URL.createObjectURL(new Blob(chunks, { type: "audio/mpeg" }));
+})();
 menuMusic.loop = true; menuMusic.volume = 0.85;
 let musicOn = true, musicStarted = false;
 import { SHARD_PACKS, buyCharacterWithShards, buyCharacterIAP, buyShardPack } from "./shop.js";
